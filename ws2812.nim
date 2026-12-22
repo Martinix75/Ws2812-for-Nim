@@ -9,7 +9,7 @@
   Bus:         single wire, 800 kHz, driven by PIO
   Datasheet:   https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8880/WS2812B.pdf
   Version:     0.4.0
-  Tested:      0.3.0 on real hardware (December 2026), 0.4.0 to be tested
+  Tested:      RP2040, inside the D-Clock project (December 2026)
   Author:      Martin Andrea (Martinix75)
 
   Note: ws2812.pio comes from the Raspberry Pi pico-examples and keeps its own
@@ -202,7 +202,7 @@ when isMainmodule:
 
   const
     ledPin    = 0.Gpio   # <-- cambia con il pin DIN della scheda
-    numLed    = 8
+    numLed    = 4
     pausaMs   = 600
     luminosita = 100      # 0..100, tienila bassa per il test (bianco = 3 canali a piena)
 
