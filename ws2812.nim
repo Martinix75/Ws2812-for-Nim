@@ -52,7 +52,7 @@ type
   Ws2812* = ref object       # una striscia di led
     pioIns: PioInstance
     pioSM: PioStateMachine
-    numLed: int
+    numLed*: int
     prontoDa: AbsoluteTime   # istante da cui si puo' iniziare un frame nuovo
     frameChiuso: bool        # true = l'ultimo frame e' completo (scritto da setLeds)
     buffer: seq[Color]       # la striscia in RAM, intensita' gia' applicata
@@ -61,7 +61,7 @@ type
   LedConfig*[T: Color|string|uint32] = tuple[color: T, bright: int]  # colore + intensita' 0..100
 
 const
-  ws2812Ver* = "0.4.0"
+  ws2812Ver* = "0.4.1"
   resetUs = 300'u64  # pausa di reset: 280us minimi dei WS2812B-V5 + margine
   codaUs = 270'u64   # dati ancora in viaggio dopo l'ultimo put: 9 led (8 in FIFO + 1) x 30us
   Red*:     Color = (255, 0, 0)
